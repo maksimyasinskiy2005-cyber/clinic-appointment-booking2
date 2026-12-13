@@ -1,0 +1,29 @@
+@startuml use-case-diagram
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam defaultFontName "DejaVu Sans"
+
+actor "Patient" as Patient
+actor "Doctor" as Doctor
+
+rectangle "Clinic Appointment Booking" {
+    usecase "Find Available Slots" as UC1
+    usecase "Book an Appointment" as UC2
+    usecase "View My Appointments" as UC3
+    usecase "Cancel an Appointment" as UC4
+    usecase "Manage Appointment Slots" as UC5
+    usecase "Record Appointment Outcome" as UC6
+}
+
+actor "SMS Service" as Sms <<system>>
+
+Patient -- UC1
+Patient -- UC2
+Patient -- UC3
+Patient -- UC4
+Doctor -- UC3
+Doctor -- UC5
+Doctor -- UC6
+UC2 -- Sms
+@enduml

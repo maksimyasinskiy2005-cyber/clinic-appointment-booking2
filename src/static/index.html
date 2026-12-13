@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clinic Appointment Booking</title>
+  <style>
+    body { margin: 0; padding: 2rem 1rem; background: #f0f5fa; color: #14293c; font: 1rem system-ui, sans-serif; }
+    main { max-width: 38rem; margin: auto; }
+    section { margin: 1rem 0; padding: 1.25rem; border: 1px solid #d5e0e9; border-radius: .8rem; background: white; }
+    form { display: grid; gap: .7rem; }
+    input, select, button { min-width: 0; padding: .65rem; font: inherit; }
+    button { border: 0; border-radius: .4rem; background: #165e88; color: white; cursor: pointer; }
+    button:disabled { background: #62778c; cursor: default; }
+    #message { min-height: 1.5em; }
+  </style>
+  <script src="/booking.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>Clinic Appointment Booking</h1>
+    <p>Book a visit with Dr. Morgan. Demo times are shown in UTC.</p>
+    <section aria-label="Find an available appointment">
+      <form id="search">
+        <label for="date">Appointment date</label>
+        <input id="date" type="date" required disabled>
+        <button id="search-button" disabled>Find available times</button>
+      </form>
+    </section>
+    <section aria-label="Book the selected appointment">
+      <form id="booking">
+        <label for="slot">Available times</label>
+        <select id="slot" required disabled></select>
+        <label for="phone">Demo confirmation number</label>
+        <input id="phone" type="tel" placeholder="+380501234567" autocomplete="off" required>
+        <button id="book-button" disabled>Book appointment</button>
+      </form>
+    </section>
+    <p id="message" role="status" aria-live="polite"></p>
+  </main>
+</body>
+</html>
